@@ -1750,6 +1750,29 @@ button.akpi{cursor:pointer;transition:transform .2s,box-shadow .2s}button.akpi:h
 .hnote.warn{--n1:200,16,46;--n2:184,115,51}.hnote.gut{--n1:5,150,105;--n2:13,148,136}
 .hnote .nd{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.2)}.hnote .nd svg{width:15px;height:15px}
 .hnote .na{flex:none;width:16px;height:16px;opacity:.85}
+/* Türschild „Geschlossen“ (Tiry 29.11.2026) */
+.hnote.zu{position:relative;display:inline-flex;align-items:center;gap:14px;padding:10px 18px 10px 10px;border-radius:18px;color:#1B1E25;background:linear-gradient(160deg,#FFFDF9,#F6EFE6);box-shadow:0 22px 40px -22px rgba(60,20,10,.75),0 2px 0 rgba(255,255,255,.9) inset,0 0 0 1px rgba(184,115,51,.38);transform-origin:50% -26px;animation:zuIn .7s var(--ease) .6s both,zuSwing 2.6s cubic-bezier(.3,.6,.3,1) 1.2s both,zuSway 9s ease-in-out 4s infinite;margin-top:22px}
+.hnote.zu .zs{position:absolute;left:50%;top:-24px;width:34px;height:24px;margin-left:-17px;pointer-events:none;background:linear-gradient(118deg,transparent 47%,#8B6A4E 47%,#B89272 50%,transparent 52%),linear-gradient(62deg,transparent 47%,#8B6A4E 47%,#B89272 50%,transparent 52%)}
+.hnote.zu .zs::after{content:"";position:absolute;left:50%;top:-5px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F0C8A0,#B87333 60%,#6E4220);box-shadow:0 2px 3px rgba(0,0,0,.35)}
+.hnote.zu .zp{position:relative;overflow:hidden;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:62px;height:66px;border-radius:12px;color:#fff;text-shadow:0 1px 0 rgba(80,0,10,.45);background:repeating-linear-gradient(115deg,rgba(255,255,255,.07) 0 1px,transparent 1px 3px),linear-gradient(150deg,#E8253F,#C8102E 45%,#8E0B20);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.25),0 6px 14px -6px rgba(142,11,32,.9)}
+.hnote.zu .zp.lang{width:auto;min-width:62px;padding:0 9px}
+.hnote.zu .zp small{font:800 10.5px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;opacity:.92}
+.hnote.zu .zp b{font:800 27px/1.05 var(--display);letter-spacing:-.02em;margin:2px 0 1px}
+.hnote.zu .zp.lang b{font-size:21px}
+.hnote.zu .zg{position:absolute;inset:-20% auto -20% -60%;width:45%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:zuGlint 5.5s ease-in-out 2.4s infinite}
+.hnote.zu .zt{display:flex;flex-direction:column;gap:3px;min-width:0;text-align:left}
+.hnote.zu .zt em{display:flex;align-items:center;gap:7px;font:800 11px/1 var(--display);font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:#B00D27}
+.hnote.zu .zr{width:8px;height:8px;border-radius:50%;background:#C8102E;box-shadow:0 0 0 0 rgba(200,16,46,.5);animation:zuPuls 1.8s ease-out infinite}
+.hnote.zu .zt strong{font:800 17px/1.2 var(--display);color:#1B1E25;letter-spacing:-.005em}
+.hnote.zu .zw{font:600 13px/1.25 var(--display);color:#5A4636}
+.hnote.zu .na{color:#B87333;opacity:1;width:18px;height:18px;transition:transform .3s var(--ease)}
+a.hnote.zu[href]:hover{filter:none}a.hnote.zu[href]:hover .na{transform:translateX(3px)}
+@keyframes zuIn{from{opacity:0;translate:0 -18px}to{opacity:1;translate:0 0}}
+@keyframes zuSwing{0%{rotate:-9deg}18%{rotate:6.5deg}36%{rotate:-4deg}54%{rotate:2.4deg}72%{rotate:-1.2deg}86%{rotate:.5deg}100%{rotate:0deg}}
+@keyframes zuSway{0%,82%,100%{rotate:0deg}86%{rotate:-2.2deg}90%{rotate:1.6deg}94%{rotate:-.8deg}97%{rotate:.3deg}}
+@keyframes zuGlint{0%,70%{left:-60%}100%{left:130%}}
+@keyframes zuPuls{0%{box-shadow:0 0 0 0 rgba(200,16,46,.55)}80%,100%{box-shadow:0 0 0 9px rgba(200,16,46,0)}}
+@media(max-width:600px){.hnote.zu{gap:11px;padding:8px 14px 8px 8px}.hnote.zu .zp{width:54px;height:58px}.hnote.zu .zp b{font-size:23px}.hnote.zu .zt strong{font-size:15.5px}.hnote.zu .zw{font-size:12.5px}}
 a.hnote[href]:hover{filter:brightness(1.08)}
 #ocard .ocx,.axh{margin:12px 0 6px;font:800 11px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:#B87333}
 .ocxl{list-style:none;margin:0;padding:0}
@@ -5999,6 +6022,18 @@ function noteApply(){const el=$('#hnote');if(!el)return;let n=SITE.meldung;
  if(!noteAktiv(n)){const a=ausKommend()[0];n=a?{on:1,typ:'warn',link:'besuch',txt:(a.txt?a.txt+': ':'')+dSpan(a)+' '+(zParse(a.zeiten).length?ausZeit(a):'geschlossen')}:null}
  if(!n){el.hidden=true;return}el.className='hnote'+(n.typ&&n.typ!=='info'?' '+n.typ:'');el.innerHTML=noteHtml(n);
  if(NLINK[n.link]){el.setAttribute('href',NLINK[n.link]);el.removeAttribute('aria-disabled')}else el.removeAttribute('href');el.hidden=false}
+/* Geschlossen-Tag als Türschild (Tiry 29.11.2026): rotes Metall-Schild mit Datum, schwingt beim Laden aus, Lichtreflex läuft drüber */
+const MON3=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'],DK=['So','Mo','Di','Mi','Do','Fr','Sa'];
+function zuHtml(a){const h=heuteK(),v=a.von,b=a.bis||a.von,dv=new Date(v+'T12:00:00Z'),db=new Date(b+'T12:00:00Z'),ein=v===b;
+ const diff=Math.round((Date.parse(v)-Date.parse(h))/864e5),rel=v<=h&&b>=h?'heute':diff===1?'morgen':diff===2?'übermorgen':'in '+diff+' Tagen';
+ let w='';for(let i=1;i<=14;i++){const k=dPlus(b,i),x=new Date(k+'T12:00:00Z');if(slotsAt(x.getUTCFullYear(),x.getUTCMonth()+1,x.getUTCDate(),x.getUTCDay()).length){w=DK[x.getUTCDay()]+', '+k.slice(8)+'.'+k.slice(5,7)+'.';break}}
+ const tag=ein?DK[dv.getUTCDay()]:DK[dv.getUTCDay()]+'–'+DK[db.getUTCDay()],zahl=ein?v.slice(8):v.slice(8)+'–'+b.slice(8),mon=MON3[dv.getUTCMonth()]+(dv.getUTCMonth()!==db.getUTCMonth()?'/'+MON3[db.getUTCMonth()]:'');
+ return '<span class="zs" aria-hidden="true"></span><span class="zp'+(ein?'':' lang')+'"><small>'+tag+'</small><b>'+zahl+'</b><small>'+mon+'</small><i class="zg"></i></span>'+
+  '<span class="zt"><em><span class="zr"></span>Geschlossen · '+rel+'</em><strong>'+esc(a.txt||'Laden geschlossen')+'</strong>'+(w?'<span class="zw">Ab '+w+' wieder für Sie da</span>':'')+'</span>'+
+  '<svg class="na" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'}
+{const na0=noteApply;noteApply=function(){na0();const el=$('#hnote');if(!el||noteAktiv(SITE.meldung))return;const a=ausKommend()[0];if(!a||zParse(a.zeiten).length)return;
+ el.className='hnote zu';el.innerHTML=zuHtml(a);el.setAttribute('href',NLINK.besuch);el.setAttribute('aria-label','Geschlossen: '+(a.txt||'Laden geschlossen')+', '+dSpan(a));el.hidden=false}}
+noteApply();
 
 /* ---------- Ansicht: Öffnungszeiten ---------- */
 function admZeiten(b){const z=SITE.zeiten||{},h=heuteK();
