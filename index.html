@@ -6,6 +6,7 @@
 <style id="hgP">html:not(.hgO){background:#E9EBEE url(img/hg12/p/start-p.webp) 50% 50%/cover no-repeat fixed!important}@media (min-aspect-ratio:3/5) and (max-aspect-ratio:899/1000){html:not(.hgO){background:#E9EBEE url(img/hg12/p/start-t34.webp) 50% 50%/cover no-repeat fixed!important}}@media (min-aspect-ratio:9/10) and (max-aspect-ratio:1449/1000){html:not(.hgO){background:#E9EBEE url(img/hg12/p/start-w43.webp) 50% 50%/cover no-repeat fixed!important}}@media (min-aspect-ratio:29/20) and (max-aspect-ratio:1689/1000){html:not(.hgO){background:#E9EBEE url(img/hg12/p/start-w1610.webp) 50% 50%/cover no-repeat fixed!important}}@media (min-aspect-ratio:169/100){html:not(.hgO){background:#E9EBEE url(img/hg12/p/start-w169.webp) 50% 50%/cover no-repeat fixed!important}}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#C8102E">
+<link rel="preload" as="image" href="img/p-isy-900.webp" imagesrcset="img/p-isy-600.webp 600w, img/p-isy-900.webp 900w, img/p-isy-1200.webp 1200w, img/p-isy.webp 1600w" imagesizes="(max-width: 980px) 78vw, 560px" fetchpriority="high">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:image" content="https://www.velo-center.de/og-bild.jpg"><meta property="og:image:secure_url" content="https://www.velo-center.de/og-bild.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Velocenter Hessert: E-Bike- und E-Dreirad-Spezialist mit eigener Werkstatt in Wörth am Rhein"><meta name="twitter:image" content="https://www.velo-center.de/og-bild.jpg">
@@ -7394,8 +7395,8 @@ function focus(e,c,t){var m=e.dm;if(!m||!c.df)return -1;var A=W/H,iA=e.w/e.h,cl=
 function load(k){if(TX[k])return;var e=TX[k]={ok:0};var big=Math.max(screen.width,screen.height)*Math.min(devicePixelRatio||1,2)>1700;
  var n=3;function done(){if(--n===0){e.p=tex(e.ip);e.d=tex(e.id);if(e.ih)e.e=tex(e.ih);e.w=e.ip.naturalWidth;e.h=e.ip.naturalHeight;var c0=CFG[k];if(c0.df||c0.gr){try{e.b=pre(e,c0)}catch(x){e.b=null}if(c0.ld&&!window.HG12_OHNEPW)try{prePw()}catch(x){PW=null}try{e.dm=dmap(e.id)}catch(x){e.dm=null}}e.ok=1}}
  e.ip=new Image();e.ip.decoding='async';e.ip.onload=done;e.ip.src=BASE+k+'-'+(big?2400:1400)+'.webp';
- e.id=new Image();e.id.onload=done;e.id.src=BASE+k+'-d.png';
- e.ih=new Image();e.ih.onload=done;e.ih.src=BASE+k+'-m.png'}
+ e.id=new Image();e.id.onload=done;e.id.src=BASE+k+'-d.webp';
+ e.ih=new Image();e.ih.onload=done;e.ih.src=BASE+k+'-m.webp'}
 /* Qualität passt sich an: ruckelt das Gerät, wird mit weniger Pixeln gerechnet (min. 50 %) */
 var QS=1,FT=16,FN=0,TL=0;
 /* Leistungs-Regler (Tiry 23.11.2026): hält die Seite flüssig, statt den Hintergrund auf Biegen und Brechen mit 60 Bildern zu rechnen.
