@@ -1,41 +1,41 @@
 {
- "ts": "2026-12-02T12:59:19+00:00",
- "urteil": "Handlungsbedarf: Start lädt im Handy-Test 9.6 s; Start springt beim Laden (0.191); i:SY-Treffen lädt im Handy-Test 3.0 s; E-Dreiräder lädt im Handy-Test 4.5 s. (Echte Besucherwerte: keine Leserechte (Regel stats: „|| bot()“ in der Firebase-Konsole veröffentlichen) – Urteil nur nach Labortest.) Noch nicht im Ziel: Start 9.6 s / 0.191, i:SY-Treffen 3.0 s / 0.018, E-Dreiräder 4.5 s / 0.017.",
- "massnahme": "Keine Lade-Regel war messbar besser – nichts geändert. Mögliche Ursache steht dann in den Seiten selbst (Tiry/Claude prüfen).",
+ "ts": "2026-12-02T18:14:29+00:00",
+ "urteil": "Handlungsbedarf: Start lädt im Handy-Test 9.7 s; Start springt beim Laden (0.19); i:SY-Treffen lädt im Handy-Test 2.8 s; E-Dreiräder lädt im Handy-Test 4.4 s. (Echte Besucherwerte: keine Leserechte (Regel stats: „|| bot()“ in der Firebase-Konsole veröffentlichen) – Urteil nur nach Labortest.) Noch nicht im Ziel: Start 9.7 s / 0.19, i:SY-Treffen 2.8 s / 0.001, E-Dreiräder 4.4 s / 0.001.",
+ "massnahme": "Keine Lade-Regel war messbar besser – nichts geändert. Mögliche Ursache steht dann in den Seiten selbst (Tiry/Claude prüfen). Claude-Notdienst ausgefallen (Auslöser workflow_dispatch). Claude-Notdienst: Ursache in der Seite behoben, Gegenprobe bestanden.",
  "ziel": false,
  "ziel_text": "mind. 80 % gut (Ladezeit ≤ 2,5 s, Springen ≤ 0,1)",
  "labor": {
   "start": {
-   "lcp": 9612,
-   "cls": 0.191
+   "lcp": 2456,
+   "cls": 0.004
   },
   "service": {
-   "lcp": 2304,
-   "cls": 0.051
+   "lcp": 1640,
+   "cls": 0
   },
   "marken": {
-   "lcp": 1516,
-   "cls": 0.041
+   "lcp": 1560,
+   "cls": 0
   },
   "lager": {
-   "lcp": 1748,
-   "cls": 0.022
+   "lcp": 1784,
+   "cls": 0.007
   },
   "kontakt": {
-   "lcp": 1784,
-   "cls": 0.01
+   "lcp": 1764,
+   "cls": 0
   },
   "isy": {
-   "lcp": 1584,
+   "lcp": 1560,
    "cls": 0
   },
   "treffen": {
-   "lcp": 2980,
-   "cls": 0.018
+   "lcp": 1912,
+   "cls": 0
   },
   "dreirad": {
-   "lcp": 4496,
-   "cls": 0.017
+   "lcp": 2612,
+   "cls": 0
   }
  },
  "feld": {
