@@ -1,4 +1,5 @@
 window.HG12_FEST='herbst';
+(function(){function P(C){if(!C||C.prototype.__vcFy)return;var p=C.prototype,o=p.texImage2D,s=p.pixelStorei;p.__vcFy=1;p.pixelStorei=function(a,v){if(a===37440){this.__fy=!!v;return}return s.call(this,a,v)};p.texImage2D=function(){var a=arguments,q=a[a.length-1];if(this.__fy&&a.length===6&&q&&(q instanceof HTMLImageElement||q instanceof HTMLCanvasElement||(window.ImageBitmap&&q instanceof ImageBitmap))){var w=q.naturalWidth||q.width,h=q.naturalHeight||q.height,c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');x.translate(0,h);x.scale(1,-1);x.drawImage(q,0,0,w,h);return o.call(this,a[0],a[1],a[2],a[3],a[4],c)}return o.apply(this,a)}}P(window.WebGLRenderingContext);P(window.WebGL2RenderingContext)})();
 /* Vorlage „Herbst, Wein & Polarlicht“ (Tiry 21.11.2026: „nochmal 3 andere … so viel Auswahl wie möglich“ + „noch mehr Innovation in die Hintergründe“).
    Drei große, echte Landschaften mit Straße (Unsplash-Lizenz, frei auch gewerblich), ohne Fahrräder, Personen, Fahrzeuge.
    Neu gegenüber hg10/hg11:
