@@ -1,0 +1,5 @@
+/* Winterkarte: Schnee über Schriftflächen nur 12 % (wie #snow auf der Startseite) */
+(function(){function m(){document.querySelectorAll('.wcard').forEach(function(c){var s=c.querySelector('.wsn');if(!s)return;var r=c.getBoundingClientRect();if(!r.width)return;var k=Math.min(2,devicePixelRatio||1)*.5,w=Math.ceil(r.width*k),h=Math.ceil(r.height*k),v=document.createElement('canvas');v.width=w;v.height=h;var x=v.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,w,h);x.globalCompositeOperation='destination-out';x.filter='blur('+(6*k)+'px)';x.fillStyle='rgba(0,0,0,.88)';
+c.querySelectorAll('.wcp small,.wcp>b,.wcp em,.wst,.wbk,.winc>*,.wcd>span,.wgo,.wnote').forEach(function(e){var q=e.getBoundingClientRect();if(!q.width)return;x.fillRect((q.left-r.left-8)*k,(q.top-r.top-8)*k,(q.width+16)*k,(q.height+16)*k)});
+var u='url('+v.toDataURL()+')';s.style.webkitMaskImage=u;s.style.maskImage=u})}
+var t;function g(){clearTimeout(t);t=setTimeout(m,150)}addEventListener('resize',g);addEventListener('load',g);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(g);g()})();
