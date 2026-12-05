@@ -1,16 +1,16 @@
 {
- "ts": "2026-12-04T06:49:53+00:00",
- "urteil": "Handlungsbedarf: E-Dreiräder lädt im Handy-Test 2.7 s. (Echte Besucherwerte: keine Leserechte (Regel stats: „|| bot()“ in der Firebase-Konsole veröffentlichen) – Urteil nur nach Labortest.) Noch nicht im Ziel: E-Dreiräder 2.7 s / 0.",
- "massnahme": "Keine Lade-Regel war messbar besser – nichts geändert. Mögliche Ursache steht dann in den Seiten selbst (Tiry/Claude prüfen). Claude-Notdienst: Ursache in der Seite behoben, Gegenprobe bestanden.",
+ "ts": "2026-12-05T06:14:54+00:00",
+ "urteil": "Gut – alles im grünen Bereich. (Echte Besucherwerte: keine Leserechte (Regel stats: „|| bot()“ in der Firebase-Konsole veröffentlichen) – Urteil nur nach Labortest.)",
+ "massnahme": "",
  "ziel": true,
  "ziel_text": "mind. 80 % gut (Ladezeit ≤ 2,5 s, Springen ≤ 0,1)",
  "labor": {
   "start": {
    "lcp": 2316,
-   "cls": 0.004
+   "cls": 0.006
   },
   "service": {
-   "lcp": 1680,
+   "lcp": 1672,
    "cls": 0
   },
   "marken": {
@@ -18,11 +18,11 @@
    "cls": 0
   },
   "lager": {
-   "lcp": 1808,
+   "lcp": 1816,
    "cls": 0.007
   },
   "kontakt": {
-   "lcp": 1768,
+   "lcp": 1772,
    "cls": 0
   },
   "isy": {
@@ -30,11 +30,11 @@
    "cls": 0
   },
   "treffen": {
-   "lcp": 1920,
+   "lcp": 1912,
    "cls": 0
   },
   "dreirad": {
-   "lcp": 2336,
+   "lcp": 2404,
    "cls": 0
   }
  },
