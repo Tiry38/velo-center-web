@@ -336,6 +336,24 @@ const fmt=s=>{const[y,m,d]=s.split('-');return d+'.'+m+'.'+y};
  const upd=()=>{const z=val('tRad')==='Zubehör',ws=!/Probefahrt|Verfügbarkeit/.test(val('tArt'))&&!z,n=+val('tAnz')>1||val('tAnz')==='3 oder mehr',AW=$('#tAnzW'),R=$('#tMkR');W.hidden=z;if(z)zu();AW.hidden=!ws;R.hidden=z&&!ws;R.classList.toggle('solo',W.hidden!==AW.hidden);
   $('#tMkL').textContent=/Probefahrt|Verfügbarkeit/.test(val('tArt'))?'Welche Marke interessiert dich?':ws&&n?'Marke deiner Räder?':'Welche Marke hat dein Rad?'};
  $('#tRad').addEventListener('click',upd);$('#tArt').addEventListener('click',upd);$('#tAnz').addEventListener('click',upd);upd()}
+/* Testflotten-Modus (Tiry 04.12.2026): „Testrad anfragen“ → Probefahrt + E-Bike, Auswahl der 6 i:SY-Testräder statt Marke */
+let TF=false;
+{const W=$('#tTfW'),B=$('#tTfB'),U=$('#tTfU'),L=$$('li',U);let ai=-1;
+ const act=i=>{ai=(i+L.length)%L.length;L.forEach((x,j)=>x.classList.toggle('act',j===ai));U.setAttribute('aria-activedescendant',L[ai].id);L[ai].scrollIntoView({block:'nearest'})};
+ const zu=f=>{U.hidden=true;B.setAttribute('aria-expanded','false');if(f)B.focus()};
+ const auf=()=>{U.hidden=false;B.setAttribute('aria-expanded','true');const s=L.findIndex(x=>x.getAttribute('aria-selected')==='true');U.focus({preventScroll:true});act(s<0?0:s)};
+ const pick=li=>{L.forEach(x=>x.setAttribute('aria-selected',String(x===li)));const img=$('img',li);$('.mkv',B).innerHTML=(img?'<img'+WH(img.getAttribute('src'))+' loading="lazy" decoding="async" src="'+img.getAttribute('src')+'" alt="">':'')+'<span>'+esc(li.textContent)+'</span>';B.classList.add('set');zu(true)};
+ B.addEventListener('click',()=>U.hidden?auf():zu());
+ B.addEventListener('keydown',e=>{if(/^(ArrowDown|ArrowUp)$/.test(e.key)){e.preventDefault();auf()}});
+ U.addEventListener('click',e=>{const li=e.target.closest('li');if(li)pick(li)});
+ U.addEventListener('mousemove',e=>{const li=e.target.closest('li');if(li&&L.indexOf(li)!==ai)act(L.indexOf(li))});
+ U.addEventListener('keydown',e=>{const k=e.key;if(k==='Escape'||k==='Tab'){zu(k==='Escape');return}e.preventDefault();
+  if(k==='ArrowDown'||k==='ArrowRight')act(ai+1);else if(k==='ArrowUp'||k==='ArrowLeft')act(ai-1);else if(k==='Home')act(0);else if(k==='End')act(L.length-1);else if(k==='Enter'||k===' ')pick(L[ai])});
+ document.addEventListener('pointerdown',e=>{if(!U.hidden&&!e.target.closest('#tTf'))zu()});
+ const upd=()=>{const on=TF&&val('tArt')==='Probefahrt'&&val('tRad')==='E-Bike';W.hidden=!on;if(!on)zu();if(on)$('#tMkW').hidden=true;const R=$('#tMkR'),v=[$('#tMkW'),W,$('#tAnzW')].filter(x=>!x.hidden).length;R.hidden=!v;R.classList.toggle('solo',v===1)};
+ $('#tArt').addEventListener('click',()=>setTimeout(upd,0));$('#tRad').addEventListener('click',()=>setTimeout(upd,0));
+ const p0=preset;preset=function(t){const tf=/^Testrad/.test(t);TF=tf;if(tf){$$('#tArt button').forEach(b=>b.classList.toggle('on',b.dataset.v==='Probefahrt'));$$('#tRad button').forEach(b=>b.classList.toggle('on',b.dataset.v==='E-Bike'));$('#tRad').dispatchEvent(new Event('click'))}else p0(t);setTimeout(upd,0)};
+ window.tTestrad=()=>{if(W.hidden)return '';const s=$('li[aria-selected=true]',U);return s?(s.dataset.v||'noch offen – bitte beraten'):''}}
 const tAnz=()=>$('#tAnzW').hidden?'':val('tAnz');
 /* Vorbelegung (Knöpfe, Newsletter-Links) ändert das Anliegen → Marke/Anzahl neu anpassen */
 {const ev=()=>$('#tArt').dispatchEvent(new Event('click'));const p0=preset;preset=function(t){p0(t);ev()};const q0=tmPre;tmPre=function(t){q0(t);ev()}}
@@ -353,7 +371,7 @@ $('#tf').addEventListener('submit',e=>{e.preventDefault();const err=$('#tErr');e
  if(!name){err.textContent='Bitte gib deinen Namen ein.';$('#tName').focus();return}
  if(!tel&&!viaWa){err.textContent='Bitte gib eine Telefonnummer für die Rückmeldung ein.';$('#tTel').focus();return}
  if(tag){const wd=new Date(tag+'T12:00:00').getDay();if(wd===3||wd===0){err.textContent='Mittwoch und Sonntag haben wir geschlossen. Bitte wähle einen anderen Tag.';tTag.focus();return}if(tag<tTag.min){err.textContent='Bitte wähle einen Tag ab morgen.';tTag.focus();return}}
- const pf=val('tArt')==='Probefahrt';const txt='Hallo Velocenter,\n'+(pf?'ich möchte eine Probefahrt vereinbaren.':/Inspektion|Reparatur/.test(val('tArt'))?'ich möchte einen Werkstatt-Termin anfragen.':val('tArt')?'ich habe eine Anfrage.':'ich möchte einen Termin anfragen.')+'\n'+(val('tArt')?'\nAnliegen: '+val('tArt'):'')+'\nBetrifft: '+val('tRad')+(tAnz()?'\nAnzahl: '+(tAnz()==='1'?'1 Rad':tAnz()+' Räder'):'')+(tMarke()?'\nMarke: '+tMarke():'')+'\nWunschtag: '+(tag?DN[new Date(tag+'T12:00:00').getDay()]+', '+fmt(tag):'egal')+(msg?'\nInfo: '+msg:'')+'\n\nName: '+name+(tel?'\nTelefon: '+tel:'');
+ const pf=val('tArt')==='Probefahrt';const txt='Hallo Velocenter,\n'+(pf?'ich möchte eine Probefahrt vereinbaren.':/Inspektion|Reparatur/.test(val('tArt'))?'ich möchte einen Werkstatt-Termin anfragen.':val('tArt')?'ich habe eine Anfrage.':'ich möchte einen Termin anfragen.')+'\n'+(val('tArt')?'\nAnliegen: '+val('tArt'):'')+'\nBetrifft: '+val('tRad')+(tAnz()?'\nAnzahl: '+(tAnz()==='1'?'1 Rad':tAnz()+' Räder'):'')+(tMarke()?'\nMarke: '+tMarke():'')+(tTestrad()?'\nTestrad: '+tTestrad():'')+'\nWunschtag: '+(tag?DN[new Date(tag+'T12:00:00').getDay()]+', '+fmt(tag):'egal')+(msg?'\nInfo: '+msg:'')+'\n\nName: '+name+(tel?'\nTelefon: '+tel:'');
  $('#tTxt').textContent=txt;$('#tWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(txt);
  $('#tMail').href='mailto:info@velo-center.de?subject='+encodeURIComponent('Terminanfrage: '+(val('tArt')?val('tArt')+' ':'')+'('+name+')')+'&body='+mB(txt);
  if(viaWa)waOpen(txt);else location.href=$('#tMail').href;
